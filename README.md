@@ -12,7 +12,7 @@ Cloud Native Software Engineering (HS Kaiserslautern).
 _folgt_
 
 ## Techstack
-Java 21 · Spring Boot · PostgreSQL · Docker · Kubernetes (k3s) ·
+Java 25 · Spring Boot · PostgreSQL · Docker · Kubernetes (k3s) ·
 Terraform · Google Cloud · GitHub Actions
 
 ## Lokal starten
