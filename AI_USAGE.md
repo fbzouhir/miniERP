@@ -9,3 +9,5 @@ Kommentar gekennzeichnet: `// KI-generiert (Claude)`.
 | `.github/pull_request_template.md` | Vorlage von KI erstellt |
 | `AI_USAGE.md` | Struktur von KI vorgeschlagen |
 | `README.md` | Grundgerüst von KI vorgeschlagen |
+| `docker-compose.yml` | Von KI erstellt |
+| `inventory-service/src/main/resources/application.properties` | Konfiguration von KI erstellt |
