@@ -10,4 +10,5 @@ Kommentar gekennzeichnet: `// KI-generiert (Claude)`.
 | `AI_USAGE.md` | Struktur von KI vorgeschlagen |
 | `README.md` | Grundgerüst von KI vorgeschlagen |
 | `docker-compose.yml` | Von KI erstellt |
-| `inventory-service/src/main/resources/application.properties` | Konfiguration von KI erstellt |
+| `inventory-service/src/main/resources/application.properties<br/>` | Konfiguration von KI erstellt |
+| `inventory-service/Dockerfile` | Von KI erstellt |
