@@ -1,0 +1,52 @@
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: minierp
+          POSTGRES_USER: minierp
+          POSTGRES_PASSWORD: minierp
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U minierp -d minierp"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 5
+
+    defaults:
+      run:
+        working-directory: inventory-service
+
+    steps:
+      - name: Code auschecken
+        uses: actions/checkout@v5
+
+      - name: Java 25 einrichten
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+
+      - name: Bauen und testen
+        run: ./mvnw -B verify
+        env:
+          DB_URL: jdbc:postgresql://localhost:5432/minierp
+          DB_USERNAME: minierp
+          DB_PASSWORD: minierp
+
+      - name: Docker-Image bauen
+        run: docker build -t minierp-inventory-service .
